@@ -1,0 +1,97 @@
+/* Só layout da home. Cores, bordas, botões, fontes e janelas vêm de cube.css (CSS original do jogo). */
+html,body{overflow:auto!important;height:auto!important}
+.game-shell{display:block;height:auto;min-height:100dvh;overflow:visible;background:none}
+.game-shell [hidden]{display:none!important}
+.game-shell h1,.game-shell h2,.game-shell p{margin:0;font-size:inherit}
+.game-shell a{color:inherit;text-decoration:none}
+#sky{position:fixed;z-index:0}
+#sky canvas,.bgsky canvas{width:100%;height:100%;object-fit:cover;image-rendering:pixelated}
+
+#stage{position:relative;width:928px;height:1080px;overflow:hidden;isolation:isolate;border-radius:var(--r-panel);box-shadow:0 0 0 2px var(--k),0 0 0 6px var(--win),0 0 0 8px var(--k);image-rendering:pixelated}
+.bgsky{position:absolute;inset:0;z-index:-1}
+.item{position:absolute!important}
+.game-shell .item.floating-window{max-height:none;max-width:none;min-height:0;width:360px}
+.game-shell .item.floating-window.recados{width:400px}
+.game-shell .item.floating-window.emblemas,.game-shell .item.floating-window.nota{width:300px}
+.window-header h2.window-handle{cursor:inherit}
+.item svg,.item canvas{display:block}
+
+.card{display:grid;grid-template-columns:124px 1fr;gap:12px 14px}
+.game-shell .card .player-card-portrait{grid-area:1/1/3/2;width:124px;height:174px;place-items:center}
+.game-shell .card .player-card-head{grid-area:1/2;padding:0}
+.game-shell .card .player-badges{grid-area:2/2;--badge-size:40px;grid-template-columns:repeat(4,40px);gap:8px;align-self:end}
+.gold{color:var(--gold)}.soft{color:var(--ink-2)}
+.game-shell .item .room-list{height:auto;margin:0;overflow:visible}
+.badges{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.badges .badge-choice{min-height:92px}
+.game-shell .item .friends-list{gap:10px}
+.game-shell .item .chat-log{max-height:300px;margin:2px 2px 12px;user-select:text}
+.empty{padding:8px;color:var(--ink-3)}
+.votes{display:flex;gap:10px;margin:10px 0}
+.votes button{padding:0;border:0;background:none;cursor:pointer}.votes button:disabled{cursor:default}
+.game-shell .world-speech.item{transform:none;max-width:180px!important;z-index:auto;pointer-events:auto;overflow:visible}
+.letter{font-size:72px;line-height:72px;font-weight:700;color:var(--gold);text-shadow:4px 4px 0 var(--k)}
+.furni{position:relative}.furni img{position:absolute;inset:0;image-rendering:pixelated}
+
+.editing .item{cursor:move;touch-action:none;user-select:none}
+.editing .item *{pointer-events:none}
+.editing .item .window-close{pointer-events:auto}
+.editing .item.sel{outline:2px dashed var(--gold);outline-offset:4px}
+#tools{position:absolute;z-index:99999;display:flex;gap:10px;transform:none;bottom:auto;max-width:none;padding:10px}
+#actions{position:fixed;right:24px;bottom:28px;z-index:101;display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+#toast{position:fixed;z-index:200;bottom:96px}
+.game-shell #inv,.game-shell #people{position:fixed;z-index:110;width:400px;right:24px;bottom:88px;max-height:calc(100dvh - 140px)}
+.game-shell #people{right:auto;left:24px}
+.game-shell .inventory-tabs{grid-auto-flow:row!important;grid-template-columns:repeat(3,minmax(0,1fr))}
+.cells{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;height:min(292px,40vh);overflow:auto;padding:4px;margin-top:12px;align-content:start}
+.cells.two{grid-template-columns:repeat(2,1fr)}
+.cells button{min-height:68px;padding:6px;cursor:pointer;display:grid;place-items:center;overflow:hidden}
+.cells button:disabled{opacity:.4;cursor:default}
+.cells .badge-choice svg{width:40px;height:40px}
+.cells .paint{image-rendering:pixelated;width:100%;height:44px;display:block;border-radius:4px;box-shadow:0 0 0 2px var(--k)}
+.cells .av canvas{width:48px;height:88px}
+.cells img{max-width:100%;max-height:64px}
+.game-shell dialog.login-card{margin:auto;max-width:min(720px,calc(100% - 24px));width:max-content}
+.game-shell dialog.look{padding:16px;width:min(720px,calc(100% - 24px))}
+dialog::backdrop{background:#0e0e10a6}
+.end{display:flex;justify-content:flex-end;gap:12px;margin-top:16px}
+.names{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px 14px 0}
+dialog textarea.field{height:140px!important;padding:8px 10px;resize:none;width:340px;max-width:100%}
+.pages{display:none}
+
+@media(max-width:960px){
+  .editing .scroll{overflow:auto;padding:8px;margin:0 -8px}
+  .game-shell:not(.editing) #stage{width:100%;height:auto;padding:20px 14px;display:flex;flex-wrap:wrap;gap:20px 14px;align-items:flex-end}
+  .game-shell:not(.editing) .item{position:static!important}
+  .game-shell:not(.editing) .item.floating-window{width:100%}
+  main{width:calc(100% - 24px);padding-bottom:160px}
+  #actions{right:12px;left:12px;bottom:72px}
+  .game-shell #inv,.game-shell #people{left:8px;right:8px;width:auto;bottom:132px}
+  .editing .cells{height:150px}
+  .names{grid-template-columns:1fr}
+}
+@media(max-width:420px){.card{grid-template-columns:96px 1fr}.game-shell .card .player-card-portrait{width:96px}.game-shell .card .player-badges{grid-template-columns:repeat(4,32px);--badge-size:32px;gap:6px}}
+/* A home não rola dentro das janelas: remove a folga de barra de rolagem do jogo */
+.game-shell.game-shell .item .window-body{overflow:visible;scrollbar-gutter:auto;padding:14px}
+.game-shell.game-shell .item :is(.friends-console,.friends-list,.room-list){height:auto;min-height:0;scrollbar-gutter:auto;padding-right:0;padding-left:0}
+.game-shell.game-shell .item .chat-log{height:auto;min-height:120px}
+.game-shell.game-shell .item.letter{font-size:72px!important;line-height:72px!important}
+.game-shell .item>canvas.avatar-portrait{width:96px!important;height:176px!important;max-width:none;object-fit:none}
+.game-shell.game-shell :is(#actions,#tools,.end) .inspector-button{white-space:nowrap;width:auto;min-height:36px;padding:6px 14px}
+.game-shell .item.floating-window.emblemas{width:320px}
+.game-shell .badges .badge-choice{padding-inline:0}
+.game-shell #inv{bottom:96px}
+.game-shell.game-shell :is(#actions,#tools,.end) .inspector-button{flex:none;min-width:max-content}
+.cells{grid-auto-rows:max-content}
+.cells.two button{min-height:86px;gap:6px}
+.game-shell .look .visual-preview{align-self:start;position:sticky;top:0}
+@media(max-width:960px){
+  .game-shell .rail-middle{padding:4px 8px;margin-left:12px;background:var(--win);border-radius:var(--r-panel);box-shadow:inset 2px 2px 0 var(--win-hi),0 0 0 2px var(--k)}
+  #actions{bottom:76px;gap:10px}
+  .game-shell.game-shell #actions .inspector-button{padding:6px 9px}
+  .game-shell #inv,.game-shell #people{bottom:128px}
+}
+@media(max-width:640px){
+  .game-shell .look .visual-preview{position:static}
+  .game-shell.game-shell .look .visual-tabs.visual-tabs{display:grid;grid-auto-flow:row;grid-template-columns:1fr 1fr!important}
+}

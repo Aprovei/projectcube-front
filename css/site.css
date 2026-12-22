@@ -1,0 +1,89 @@
+/* Login e portal: a estrutura lembra o site antigo do Habbo; a pele é a do Project Cube */
+.wordmark{display:block;font-weight:700;color:var(--gold);text-shadow:4px 4px 0 var(--k),0 0 0 var(--k)}
+.game-shell.game-shell .wordmark{font-size:72px!important;line-height:72px!important}
+.scene{display:block;image-rendering:pixelated}
+
+/* Login */
+#login{position:relative;z-index:1;min-height:100dvh;display:grid;grid-template-columns:346px minmax(0,1fr);gap:40px;align-items:center;width:min(1240px,100% - 64px);margin:auto;padding:32px 0}
+.game-shell #login .login-card{margin:0;max-width:none;width:100%}
+.beta-title{color:var(--gold);display:block;margin-bottom:8px}
+.pass{position:relative}.game-shell .pass .field{padding-right:48px}
+.pass button{position:absolute;right:4px;top:0;bottom:0;width:40px;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.game-shell #login .demo{margin-top:12px;padding-top:12px;border-top:2px solid var(--win-hi);color:var(--ink-3)}
+.lobby{position:relative;min-width:0}
+.lobby .hello{position:relative;z-index:1;max-width:560px}
+.lobby .hello p{margin-top:10px;color:#fff;text-shadow:1px 1px 0 var(--k),-1px 0 var(--k),0 -1px var(--k),1px 0 var(--k),0 2px var(--k)}
+.lobby .scene{width:100%;height:auto;margin-top:-40px}
+
+/* Cabeçalho */
+#site{position:relative;z-index:1}
+#top,#site main{width:min(956px,100% - 32px);margin:0 auto;padding:0}
+#site main{padding-bottom:72px}
+.strip{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 14px;background:var(--win);box-shadow:inset 2px 0 0 var(--win-hi),inset -2px -2px 0 var(--win-lo),0 0 0 2px var(--k)}
+.strip button{border:0;background:none;color:var(--gold);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:0}
+.banner{position:relative;height:216px;overflow:hidden;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:14px;padding:0 24px}
+.banner .scene{position:absolute;right:-30px;top:-70px;z-index:-1}
+.game-shell.game-shell .enter{flex:none;width:auto;min-height:44px;padding:8px 20px;display:inline-grid;place-items:center;font-weight:700}
+#tabs{display:flex;gap:8px;padding:0 10px;overflow-x:auto;overflow-y:hidden}
+#tabs a{display:flex;align-items:center;gap:8px;height:52px;padding:0 16px 0 10px;background:var(--bar);color:var(--ink);text-shadow:1px 1px 0 var(--k);border-radius:var(--r-panel) var(--r-panel) 0 0;box-shadow:inset 2px 2px 0 var(--bar-hi),inset -2px 0 0 var(--bar-lo),0 0 0 2px var(--k);white-space:nowrap;margin-top:4px}
+#tabs a:hover{filter:brightness(1.12)}
+#tabs a[aria-current]{background:var(--gold);color:var(--k);text-shadow:none;font-weight:700;box-shadow:inset 2px 2px 0 #ffe9a0,inset -2px 0 0 var(--gold-lo),0 0 0 2px var(--k)}
+#tabs svg{width:40px;height:40px;flex:none}
+.under{height:14px;background:var(--gold);box-shadow:inset 0 2px 0 #ffe9a0,inset 0 -2px 0 var(--gold-lo),0 0 0 2px var(--k);position:relative}
+
+/* Portal */
+#portal{padding:16px;background:var(--bar-lo);box-shadow:0 0 0 2px var(--k);border-radius:0 0 var(--r-panel) var(--r-panel)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:16px;align-items:stretch}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px;align-items:start}
+.col{display:grid;gap:16px}
+.game-shell .box.floating-window{position:static;max-width:none;max-height:none;min-height:0;box-shadow:inset 2px 2px 0 var(--win-hi),inset -2px -2px 0 var(--win-lo),0 0 0 2px var(--k)!important;display:flex;flex-direction:column}
+.game-shell.game-shell .box .window-body{overflow:visible;scrollbar-gutter:auto;padding:14px;flex:1}
+.game-shell .box h2.window-handle{cursor:default}
+.box .friends-list,.game-shell .box .room-list{height:auto;min-height:0;margin:0;padding:0;overflow:visible;gap:10px}
+.c-gold{--bar:#b98526;--bar-hi:#f2c94c;--bar-lo:#7d5712}.c-go{--bar:var(--go);--bar-hi:var(--go-hi);--bar-lo:var(--go-lo)}.c-stop{--bar:var(--stop);--bar-hi:var(--stop-hi);--bar-lo:var(--stop-lo)}
+.box a.more{display:inline-block;margin-top:12px;color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+.shot{height:236px;overflow:hidden;display:grid;place-items:center;border-radius:4px;background:var(--well);box-shadow:0 0 0 2px var(--k);margin-bottom:12px}
+.shot .scene{margin-top:6px}
+.slide{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:end}
+.nums{display:flex;gap:8px;margin-left:auto;padding-right:10px}
+.nums button{width:24px;height:24px;padding:0;border:0;border-radius:4px;cursor:pointer;background:var(--stone);box-shadow:inset 2px 2px 0 var(--stone-hi),0 0 0 2px var(--k)}
+.nums button[aria-pressed=true]{background:var(--gold);color:var(--k);font-weight:700}
+.game-shell.game-shell .box .inspector-button{flex:none;width:auto;min-height:36px;padding:6px 14px;display:inline-grid;place-items:center}
+.news{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.news a{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start}
+.news a:hover strong{text-decoration:underline}
+.news strong{color:var(--gold);display:block}
+.mine{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center}
+.mine .face,.neighbor .face{height:176px;border-radius:4px;background:var(--well);box-shadow:inset 2px 2px 0 var(--well-lo),0 0 0 2px var(--k);display:grid;place-items:center;overflow:hidden}
+.mine .inspector-button{margin-top:12px}
+.game-shell .box canvas.avatar-portrait{width:96px;height:176px;max-width:none;display:block}
+.neighbors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.neighbor{display:grid;grid-template-columns:110px 1fr;gap:16px}
+.neighbor .info{display:flex;flex-direction:column;align-items:flex-start;gap:6px}.neighbor .info .inspector-button{margin-top:auto}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.foot{padding:16px;text-align:center;color:var(--ink);text-shadow:1px 1px 0 var(--k)}
+#portal .help-tips p{line-height:24px}
+
+/* Home dentro do portal */
+.game-shell #homeview{padding:0 14px 14px;background:var(--bar-lo);box-shadow:0 0 0 2px var(--k);border-radius:0 0 var(--r-panel) var(--r-panel)}
+.homebar{position:sticky;top:0;z-index:101;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;min-height:60px;margin:0 -14px 14px;padding:10px 16px;background:var(--win);box-shadow:inset 0 -2px 0 var(--win-lo),0 2px 0 var(--k),0 0 0 2px var(--k)}
+.game-shell #actions{position:static;gap:12px}
+.game-shell #inv{bottom:24px}
+#stage{box-shadow:0 0 0 2px var(--k)}
+
+@media(max-width:960px){
+  #login{grid-template-columns:minmax(0,1fr);width:min(420px,100% - 32px);gap:20px;align-content:center}
+  .lobby{order:-1}.lobby .scene{display:none}
+  .game-shell.game-shell .wordmark{font-size:54px!important;line-height:54px!important}
+  #top,#site main{width:calc(100% - 24px)}
+  .grid2,.grid3,.neighbors{grid-template-columns:minmax(0,1fr)}
+  .editing .scroll{margin:0;padding:0}
+  .game-shell #inv{bottom:8px}
+}
+@media(max-width:640px){
+  .game-shell.game-shell .wordmark{font-size:36px!important;line-height:40px!important}
+  .banner{height:170px;padding:0 12px}.banner .scene{opacity:.55;right:-160px}
+  #tabs{padding:0 4px;gap:6px}#tabs a{padding:0 10px}#tabs svg{display:none}#tabs a{height:44px}
+  #portal{padding:12px}.slide{grid-template-columns:1fr}.shot{height:190px}
+  .neighbor{grid-template-columns:96px 1fr}
+}

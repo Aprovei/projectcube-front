@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#6cb6de"><title>Project Cube</title>
+<link rel="stylesheet" href="css/cube.css"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/site.css"><link rel="stylesheet" href="css/habbo.css">
+</head>
+<body>
+<div class="game-shell svelte-1n46o8q">
+  <div class="sky-home svelte-emrmjd" id="sky" aria-hidden="true"><canvas class="svelte-emrmjd"></canvas></div>
+  <div id="login" hidden></div>
+  <div id="site" hidden>
+    <header id="top"></header>
+    <main>
+      <div id="portal"></div>
+      <div id="homeview" hidden>
+        <div class="homebar"><h1 id="title"></h1><div id="actions"></div></div>
+        <div class="scroll"><div id="stage"></div></div>
+      </div>
+    </main>
+  </div>
+  <section id="inv" class="floating-window" hidden aria-label="Inventário"></section>
+  <dialog id="dlg" class="login-card"></dialog>
+  <div id="toast" class="furniture-notice" role="status" hidden></div>
+</div>
+<script src="js/cube.js"></script><script src="js/cube-avatar.js"></script><script src="js/data.js"></script><script src="js/app.js"></script>
+</body>
+</html>
